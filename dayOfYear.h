@@ -2,8 +2,12 @@
 // -print함수를 가상으로 
 // -가상소멸자
 
+// 3. 클래스1.h: 지난 실습에서 만든 클래스에 다음을 변경
+// std::exit함수를 호출하는 부분을 예외클래스에 메시지를 넣어 던지게 변경
+
 #pragma once
 #include <iostream>
+#include "myException.h"
 
 namespace JungYunchae2649114
 {
@@ -16,18 +20,12 @@ namespace JungYunchae2649114
         void testMonth() 
         {
             if (month < 1 || month > 12)
-            {
-                std::cout << "Invalid month\n";
-                std::exit(1);
-            }
+                throw myException{"Invalid month\n"};
         }
         void testDay()
         {
             if (day < 1 || day > daysInMonth[month])
-            {
-                std::cout << "Invalid day\n";
-                std::exit(1);
-            }
+                throw myException{"Invalid day\n"};
         }
         void updateDay()
         {

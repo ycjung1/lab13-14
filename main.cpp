@@ -34,42 +34,57 @@
 
 int main()
 {
-    using namespace JungYunchae2649114;
-    date dat{2000, 1, 1}; dat.print();
-    dayOfYear day{dat}; day.print();
-    std::cout << std::endl;
+    // 5. main.cpp: 테스트파일
+    // -try구문안에 객체를 입력받고, 출력하는 테스트를 해보기 
+    // -catch구문에서는 예외클래스를 잡습니다. 
+    // cerr을 이용해 메시지를 콘솔창으로 출력합니다. 
+
+        using namespace JungYunchae2649114;
+
+    try {
+        date dat{-2000, 1, 100}; dat.print();
+        dayOfYear day{dat}; day.print();
+        std::cout << std::endl;
+        
+        date *pdat{&dat}; pdat->print();
+        dayOfYear *pday{pdat}; pday->print();
+        std::cout << std::endl;
+
+        dayOfYear* pd{ new date{2000, 2, 2}}; pd->print();
+        std::cout << std::endl;
+
+        std::unique_ptr<dayOfYear> uday{std::make_unique<date>(2000, 3, 3)}; uday->print();
+        //auto udat{std::make_unique<date>(&dat)}; udat->print();
+        //auto uday{std::unique_ptr<dayOfYear>(udat)}; uday->print();
+        std::cout << std::endl;
+
+        std::vector<dayOfYear> vday; vday.push_back(day); vday.push_back(dat);
+        //std::vector<dayOfYear> vday{day, dat};
+        for(const auto& vi: vday)
+            vi.print();
+        std::cout <<std::endl;
+
+        std::vector<dayOfYear*> vp; 
+        vp.push_back(pday); vp.push_back(pdat); vp.push_back(pd);
+        for (const auto& vi: vp)
+            vi->print();
+        std::cout << std::endl;
+
+        std::vector<std::unique_ptr<dayOfYear>> vu;
+        //vu.push_back(uday); (불가) -> unique라서 shared는 ㄱㅊ
+        vu.push_back(std::move(uday)); 
+        vu.push_back(std::make_unique<dayOfYear>(4, 4));
+        for (const auto& vi : vu)
+            vi->print();
+
+        delete pd;
+
+    }  
+
+    catch(const myException& e)
+    {
+        std::cerr << e.getMessage();
+    }
     
-    date *pdat{&dat}; pdat->print();
-    dayOfYear *pday{pdat}; pday->print();
-    std::cout << std::endl;
-
-    dayOfYear* pd{ new date{2000, 2, 2}}; pd->print();
-    std::cout << std::endl;
-
-    std::unique_ptr<dayOfYear> uday{std::make_unique<date>(2000, 3, 3)}; uday->print();
-    //auto udat{std::make_unique<date>(&dat)}; udat->print();
-    //auto uday{std::unique_ptr<dayOfYear>(udat)}; uday->print();
-    std::cout << std::endl;
-
-    std::vector<dayOfYear> vday; vday.push_back(day); vday.push_back(dat);
-    //std::vector<dayOfYear> vday{day, dat};
-    for(const auto& vi: vday)
-        vi.print();
-    std::cout <<std::endl;
-
-    std::vector<dayOfYear*> vp; 
-    vp.push_back(pday); vp.push_back(pdat); vp.push_back(pd);
-    for (const auto& vi: vp)
-        vi->print();
-    std::cout << std::endl;
-
-    std::vector<std::unique_ptr<dayOfYear>> vu;
-    //vu.push_back(uday); (불가) -> unique라서 shared는 ㄱㅊ
-    vu.push_back(std::move(uday)); 
-    vu.push_back(std::make_unique<dayOfYear>(4, 4));
-    for (const auto& vi : vu)
-        vi->print();
-
-    delete pd;
     return 0;
 }

@@ -1,6 +1,9 @@
 // 3. 클래스3.h: 지난 실습에서 만든 클래스를 이용
 // -print함수를 가상으로 
 
+// 4. 클래스3.h: 지난 실습에서 만든 클래스에 다음을 변경
+// std::exit함수를 호출하는 부분을 예외클래스에 메시지를 넣어 던지게 변경
+
 #pragma once
 #include "dayOfYear.h"
 
@@ -11,8 +14,7 @@ namespace JungYunchae2649114
         int year;
         void testYear()
         {
-            if ( year <= 0 )
-            { std::cout << "Invalid year.\n"; std::exit(1); }
+            if ( year <= 0 ) throw myException {"Invalid year.\n"};
         }
 
     public:
