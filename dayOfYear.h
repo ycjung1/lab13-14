@@ -115,7 +115,7 @@ namespace JungYunchae2649114
             return *this;
         }
 
-        virtual ~dayOfYear() {}
+        virtual ~dayOfYear() {} //base 클래스의 경우 소멸자를 가상으로 만들어두는 것이 좋다. derived의 소멸자 호출을 보장
     };
 
 }

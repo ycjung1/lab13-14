@@ -23,8 +23,8 @@
 #include <string>
 
 namespace JungYunchae2649114
-{
-    class myException : public std::exception //표준 exception 상속
+{   //예외유형: 클래스도 가능
+    class myException : public std::exception //표준 exception 상속 //기본은 private
     {
         std::string message;
     public:

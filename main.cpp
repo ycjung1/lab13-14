@@ -81,7 +81,7 @@ int main()
 
     }  
 
-    catch(const myException& e)
+    catch(const myException& e) //객체를 활용해야 한다면 객체 이름도 쓰기
     {
         std::cerr << e.getMessage();
     }
